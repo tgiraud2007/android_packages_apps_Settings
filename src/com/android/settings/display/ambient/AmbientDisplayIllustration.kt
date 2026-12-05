@@ -61,9 +61,7 @@ class AmbientDisplayIllustration(context: Context) : PreferenceMetadata, Prefere
         val isAmbientDisplayEnabled = dozeAlwaysOnDataStore.getBoolean(DOZE_ALWAYS_ON)!!
         val drawable =
             when {
-                isWallpaperEnabled &&
-                    isAmbientDisplayEnabled &&
-                    context.isAmbientWallpaperOptionsAvailable ->
+                isWallpaperEnabled && context.isAmbientWallpaperOptionsAvailable ->
                     R.drawable.ambient_display_with_wallpaper
                 isAmbientDisplayEnabled -> R.drawable.ambient_display_no_wallpaper
                 else -> R.drawable.ambient_display_off
